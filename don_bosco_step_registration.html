@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c55">
+<title>Don Bosco College | Event Registration</title>
+<style>
+:root{--navy:#102c55;--navy2:#193e70;--red:#a8323b;--gold:#c5a66a;--ink:#182438;--muted:#657287;--line:#e0e6ef;--bg:#f3f5f8;--white:#fff;--green:#087a50;--danger:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:22px 18px 34px}
+.brand{width:min(760px,100%);margin:auto;display:flex;align-items:center;gap:12px}.crest{width:47px;height:47px;border:1px solid #ffffff70;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:#ffffff12}
+.brand-name{font-size:15px;font-weight:800;letter-spacing:.055em}.brand-sub{font-size:11px;color:#d5dfef;letter-spacing:.1em;text-transform:uppercase}
+.hero{width:min(760px,100%);margin:23px auto 0}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e5c98d;font-weight:750}.hero h1{font-size:clamp(27px,6vw,39px);line-height:1.13;margin:8px 0}.hero p{margin:0;color:#dce6f4;font-size:14px}
+main{width:min(680px,calc(100% - 26px));margin:-16px auto 36px;position:relative}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 28px #132a4a0b}
+.progress-wrap{margin-bottom:13px}.progress-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:8px}.progress{height:5px;border-radius:9px;background:#e8edf4;overflow:hidden}.progress>span{display:block;height:100%;background:var(--red);width:20%;transition:width .2s}
+.steps{display:flex;justify-content:space-between;gap:5px;margin:13px 0 18px}.step-dot{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;min-width:0;color:#8993a3;font-size:10px;text-align:center}.step-dot b{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#e8edf4;color:#637087;font-size:11px}.step-dot.active{color:var(--navy);font-weight:750}.step-dot.active b{background:var(--navy);color:#fff}.step-dot.done b{background:#e8f4ee;color:var(--green)}
+.section{display:none}.section.active{display:block}.kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:800}.section h2{font-size:23px;color:var(--navy);margin:4px 0 4px}.intro{color:var(--muted);font-size:13px;margin:0 0 18px}
+.brochure{border:1px solid #dce4ef;background:#f8fafd;border-radius:14px;padding:22px;text-align:center}.brochure-icon{width:54px;height:54px;border-radius:15px;background:#e9eef7;color:var(--navy);display:grid;place-items:center;font-size:25px;margin:0 auto 10px}.brochure strong{color:var(--navy)}.brochure p{font-size:13px;color:var(--muted);margin:6px 0 14px}.link{color:var(--navy);font-weight:750;text-decoration:underline;text-underline-offset:3px}
+label.field{display:block;font-weight:700;font-size:13px;margin:13px 0 6px}input:not([type=checkbox]):not([type=radio]):not([type=file]){width:100%;min-height:47px;border:1px solid #cfd7e2;border-radius:10px;padding:11px 13px;font:inherit;background:#fff;color:var(--ink)}input:focus{outline:3px solid #3157d51c;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.full{grid-column:1/-1}.choice-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;align-items:center;gap:10px;margin:0;font-weight:650;font-size:14px;background:#fff}.choice:has(input:checked){border-color:var(--navy);background:#f3f6fb}.choice input{width:18px;height:18px;accent-color:var(--navy);flex:none}
+.food-list{display:flex;gap:10px}.food-list .choice{flex:1}
+.payment{background:#f8fafd;border:1px solid #dce4ef;border-radius:14px;padding:16px}.qr{width:min(190px,100%);aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;display:block;margin:0 auto 10px}.bank{display:grid;gap:0;font-size:13px;margin-top:10px}.bank div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #e6ebf2}.bank span{color:var(--muted)}.bank strong{text-align:right;overflow-wrap:anywhere}.upload{display:block;width:100%;border:1px dashed #b9c5d4;border-radius:12px;padding:14px;background:#fbfcfe}
+.summary{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:14px;margin:15px 0}.summary h3{margin:0 0 9px;color:var(--navy);font-size:14px}.summary-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px}.summary-row span{color:var(--muted)}.summary-row strong{text-align:right;overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;margin-top:22px}.btn{border:0;border-radius:11px;min-height:49px;padding:12px 16px;font:700 14px system-ui;cursor:pointer}.btn.primary{background:var(--navy);color:#fff;flex:1}.btn.back{background:#eef1f5;color:var(--navy);min-width:100px}.btn:disabled{opacity:.6;cursor:wait}
+.status{display:none;margin-top:14px;padding:12px;border-radius:10px;font-size:13px}.status.error{display:block;background:#fff0ee;color:var(--danger)}.status.success{display:block;background:#eaf8f1;color:var(--green)}
+.confirm{display:none;text-align:center;padding:28px 10px}.confirm.show{display:block}.tick{width:58px;height:58px;border-radius:50%;background:#e8f6ef;color:var(--green);display:grid;place-items:center;font-size:30px;margin:0 auto 12px}.confirm h2{color:var(--navy)}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:#7b8798;font-size:11px;padding:0 14px 25px}
+@media(max-width:560px){.grid,.choice-list{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:18px}.step-dot{font-size:9px}.step-dot b{width:25px;height:25px}.hero{margin-top:18px}.food-list{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="crest">DB</div><div><div class="brand-name">DON BOSCO COLLEGE</div><div class="brand-sub">Dharmapuri · Tamil Nadu</div></div></div>
+ <div class="hero"><div class="eyebrow">Official event registration</div><h1>Celebrate Talent.<br>Inspire Excellence.</h1><p>A guided registration experience for every participant.</p></div>
+</header>
+<main>
+ <div class="progress-wrap"><div class="progress-top"><span id="stepLabel">Step 1 of 5</span><span id="stepPercent">20% complete</span></div><div class="progress"><span id="progressBar"></span></div>
+ <div class="steps" aria-label="Registration progress">
+  <div class="step-dot active"><b>1</b><span>Brochure</span></div><div class="step-dot"><b>2</b><span>Details</span></div><div class="step-dot"><b>3</b><span>Events</span></div><div class="step-dot"><b>4</b><span>Food</span></div><div class="step-dot"><b>5</b><span>Payment</span></div>
+ </div></div>
+ <form id="registrationForm" novalidate class="panel">
+  <section class="section active" data-step="0">
+   <div class="kicker">Before you begin · 01</div><h2>Event brochure & rules</h2><p class="intro">Please review the official brochure and event guidelines before continuing.</p>
+   <div class="brochure"><div class="brochure-icon">▤</div><strong>Official event brochure</strong><p id="brochureHint">The event brochure link will be added by the organiser.</p><a id="brochureLink" class="link" href="#" target="_blank" rel="noopener" hidden>View / download brochure ↗</a></div>
+   <label class="choice" style="margin-top:16px"><input type="checkbox" id="acknowledge" required><span>I have read and understood the event brochure and rules.</span></label>
+  </section>
+  <section class="section" data-step="1">
+   <div class="kicker">Participant information · 02</div><h2>Personal details</h2><p class="intro">Enter your details accurately. You can return and edit them before submission.</p>
+   <div class="grid">
+    <div class="full"><label class="field" for="fullName">Full name</label><input id="fullName" required maxlength="100" autocomplete="name" placeholder="Enter your full name"></div>
+    <div class="full"><label class="field" for="college">College name</label><input id="college" required maxlength="150" placeholder="Enter your college name"></div>
+    <div class="full"><label class="field" for="departmentYear">Department & year of study</label><input id="departmentYear" required maxlength="100" placeholder="e.g. BBA – First Year"></div>
+    <div><label class="field" for="email">Email address</label><input id="email" type="email" required maxlength="150" autocomplete="email" placeholder="name@example.com"></div>
+    <div><label class="field" for="phone">Mobile / WhatsApp number</label><input id="phone" type="tel" inputmode="numeric" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit number"></div>
+   </div>
+  </section>
+  <section class="section" data-step="2">
+   <div class="kicker">Participation · 03</div><h2>Select your events</h2><p class="intro">Choose one or more events you wish to participate in.</p><div class="choice-list" id="eventList"></div>
+  </section>
+  <section class="section" data-step="3">
+   <div class="kicker">Meal arrangement · 04</div><h2>Food preference</h2><p class="intro">Select your meal preference for the event.</p>
+   <div class="food-list"><label class="choice"><input type="radio" name="food" value="Veg" required> <span>Vegetarian · Veg</span></label><label class="choice"><input type="radio" name="food" value="Non-Veg" required> <span>Non-Vegetarian · Non-Veg</span></label></div>
+  </section>
+  <section class="section" data-step="4">
+   <div class="kicker">Final step · 05</div><h2>Payment & submission</h2><p class="intro">Complete payment using one of the methods below and upload your payment proof.</p>
+   <div class="payment"><img class="qr" id="qrImage" alt="Payment QR code" hidden><p id="qrPlaceholder" class="small" style="text-align:center">Payment QR code will be displayed here once added by the organiser.</p>
+    <div class="bank"><div><span>Bank name</span><strong id="bankName"></strong></div><div><span>Account holder</span><strong id="accountHolder"></strong></div><div><span>Account number</span><strong id="accountNumber"></strong></div><div><span>IFSC code</span><strong id="ifsc"></strong></div></div>
+   </div>
+   <label class="field" for="proof">Upload payment proof (PNG, JPG or PDF)</label><input class="upload" id="proof" type="file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" required><p class="small">Maximum file size: 5 MB. Upload a clear payment receipt or screenshot.</p>
+   <div class="summary"><h3>Review your registration</h3><div class="summary-row"><span>Name</span><strong id="sumName">—</strong></div><div class="summary-row"><span>College</span><strong id="sumCollege">—</strong></div><div class="summary-row"><span>Events</span><strong id="sumEvents">—</strong></div><div class="summary-row"><span>Food</span><strong id="sumFood">—</strong></div></div>
+   <p class="small">Please check your information. You can use Back to edit any previous section before submitting.</p>
+  </section>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <div class="actions"><button type="button" class="btn back" id="backButton" hidden>← Back</button><button type="button" class="btn primary" id="nextButton">Continue →</button><button type="submit" class="btn primary" id="submitButton" hidden>Submit registration</button></div>
+  <div class="confirm" id="confirmation"><div class="tick">✓</div><h2>Registration submitted!</h2><p>Your registration has been received successfully.</p><div class="summary"><strong id="registrationId"></strong></div><p class="small">Please save your registration reference for future communication.</p></div>
+ </form>
+</main>
+<footer>DON BOSCO COLLEGE · DHARMAPURI<br>Official event registration portal</footer>
+<script>
+const CONFIG = {
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbwFyhMsW_DjKHBf_x781PpG2Ncxkmp-rdK2fSICVYmcOr2tNcoVApEInwnxSqcyPucNfQ/exec",
+  brochureUrl: "", // Example: https://your-site.com/brochure.pdf
+  qrImageUrl: "",  // Example: https://your-site.com/payment-qr.png
+  bankName: "[INSERT BANK NAME]",
+  accountHolder: "[INSERT HOLDER NAME]",
+  accountNumber: "[INSERT ACCOUNT NUMBER]",
+  ifsc: "[INSERT IFSC CODE]",
+  events: ["[Event 1]", "[Event 2]", "[Event 3]"],
+  maxFileBytes: 5 * 1024 * 1024
+};
+const $=id=>document.getElementById(id);
+let currentStep=0,submitted=false;
+function applySettings(){
+ $('bankName').textContent=CONFIG.bankName;$('accountHolder').textContent=CONFIG.accountHolder;$('accountNumber').textContent=CONFIG.accountNumber;$('ifsc').textContent=CONFIG.ifsc;
+ if(CONFIG.brochureUrl){$('brochureLink').href=CONFIG.brochureUrl;$('brochureLink').hidden=false;$('brochureHint').textContent="Open the brochure and review the event information and rules.";}
+ if(CONFIG.qrImageUrl){$('qrImage').src=CONFIG.qrImageUrl;$('qrImage').hidden=false;$('qrPlaceholder').hidden=true;}
+ $('eventList').innerHTML='';
+ CONFIG.events.forEach((name,i)=>{const label=document.createElement('label');label.className='choice';const input=document.createElement('input');input.type='checkbox';input.name='events';input.value=name;input.id='event'+i;const span=document.createElement('span');span.textContent=name;label.append(input,span);$('eventList').append(label);});
+}
+function status(msg,type){$('status').textContent=msg;$('status').className='status '+type;}
+function render(){
+ document.querySelectorAll('.section').forEach((el,i)=>el.classList.toggle('active',i===currentStep));
+ document.querySelectorAll('.step-dot').forEach((el,i)=>{el.classList.toggle('active',i===currentStep);el.classList.toggle('done',i<currentStep);});
+ $('stepLabel').textContent=`Step ${currentStep+1} of 5`;$('stepPercent').textContent=`${(currentStep+1)*20}% complete`;$('progressBar').style.width=((currentStep+1)*20)+'%';
+ $('backButton').hidden=currentStep===0;$('nextButton').hidden=currentStep===4;$('submitButton').hidden=currentStep!==4;$('status').className='status';
+ if(currentStep===4)updateSummary();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function validateStep(){
+ if(currentStep===0&&!$('acknowledge').checked){status('Please acknowledge that you have read the brochure and rules.','error');return false;}
+ if(currentStep===1){for(const id of ['fullName','college','departmentYear','email','phone']){const el=$(id);if(!el.checkValidity()){el.reportValidity();return false;}}if(!/^[6-9]\d{9}$/.test($('phone').value.trim())){status('Enter a valid 10-digit Indian mobile number.','error');return false;}}
+ if(currentStep===2&&document.querySelectorAll('input[name="events"]:checked').length===0){status('Please select at least one event.','error');return false;}
+ if(currentStep===3&&!document.querySelector('input[name="food"]:checked')){status('Please select Veg or Non-Veg.','error');return false;}
+ return true;
+}
+function updateSummary(){$('sumName').textContent=$('fullName').value;$('sumCollege').textContent=$('college').value;$('sumEvents').textContent=[...document.querySelectorAll('input[name="events"]:checked')].map(x=>x.value).join(', ');$('sumFood').textContent=document.querySelector('input[name="food"]:checked')?.value||'—';}
+$('nextButton').addEventListener('click',()=>{if(validateStep()){currentStep=Math.min(4,currentStep+1);render();}});
+$('backButton').addEventListener('click',()=>{currentStep=Math.max(0,currentStep-1);render();});
+$('phone').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,10));
+function fileToBase64(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(new Error('Could not read the selected file.'));r.readAsDataURL(file);});}
+$('registrationForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(submitted)return;
+ const proof=$('proof').files[0],food=document.querySelector('input[name="food"]:checked'),events=[...document.querySelectorAll('input[name="events"]:checked')].map(x=>x.value);
+ if(!proof){status('Please upload your payment proof.','error');return;}
+ if(proof.size>CONFIG.maxFileBytes){status('Payment proof must be 5 MB or smaller.','error');return;}
+ const allowed=['image/png','image/jpeg','application/pdf'];if(!allowed.includes(proof.type)&&!/\.(png|jpe?g|pdf)$/i.test(proof.name)){status('Only PNG, JPG, JPEG or PDF files are accepted.','error');return;}
+ if(!CONFIG.appsScriptUrl.startsWith('https://script.google.com/macros/s/')){status('The Google Apps Script URL is missing.','error');return;}
+ const button=$('submitButton');button.disabled=true;button.textContent='Submitting…';status('Submitting registration and uploading payment proof. Please keep this page open.','success');
+ try{
+  const payload={fullName:$('fullName').value.trim(),college:$('college').value.trim(),departmentYear:$('departmentYear').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),events,food:food.value,proof:{fileName:proof.name,mimeType:proof.type||(proof.name.toLowerCase().endsWith('.pdf')?'application/pdf':'image/jpeg'),base64:await fileToBase64(proof)}};
+  const response=await fetch(CONFIG.appsScriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),redirect:'follow'});
+  const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Server did not confirm registration.');
+  submitted=true;$('registrationForm').querySelectorAll('.section,.actions').forEach(el=>el.hidden=true);$('status').className='status';$('confirmation').classList.add('show');$('registrationId').textContent='Registration ID: '+result.registrationId;
+ }catch(err){status('Submission could not be confirmed. '+(err.message||'Please try again.')+' Check the sheet before retrying to avoid duplicate entries.','error');}
+ finally{button.disabled=false;button.textContent='Submit registration';}
+});
+applySettings();render();
+</script>
+</body></html>
